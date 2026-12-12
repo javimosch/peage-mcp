@@ -32,8 +32,16 @@ func tools_json() (j) {
 }
 
 // peage_services — the live directory of peage merchants an agent can spend on.
-// Kept curated + tiny so the agent learns what's payable, then uses peage_paid_request.
+// Fetches GET <rail>/v1/services (public, merchant opt-in) so self-listed APIs
+// become discoverable here; falls back to the curated static list if the rail
+// is unreachable or the directory is empty.
 func services_json() (j) {
+    status, body, err := http_request("GET", rail_url() + "/v1/services", []string{}, "")
+    if err == "" && status == 200 && contains(body, "\"services\":[{") {
+        cnt, _ := json_get(body, ".services")
+        j = "{\"note\":\"call any of these with peage_paid_request (it attaches your X-Peage-Wallet); a 402 tells you to peage_topup\",\"source\":\"live " + rail_url() + "/v1/services\",\"services\":" + unq(cnt) + "}"
+        return
+    }
     j = "{\"note\":\"call any of these with peage_paid_request (it attaches your X-Peage-Wallet); a 402 tells you to peage_topup\",\"services\":[" +
         "{\"name\":\"relais\",\"what\":\"an inbox your agent can block on — a public URL that catches webhooks/OAuth callbacks/approvals, plus a /v1/wait long-poll. Free inbox is ephemeral (1h); pay ~5c for a persistent 30-day inbox with a stable URL.\",\"base\":\"https://relais.intrane.fr\",\"pay\":\"POST /v1/inboxes with your wallet -> a persistent inbox\",\"docs\":\"https://relais.intrane.fr/llms.txt\"}," +
         "{\"name\":\"grepapi\",\"what\":\"agent-first lead-gen / SERP API. Free tier, then pay-per-lead overage.\",\"base\":\"https://api.grepapi.intrane.fr\",\"pay\":\"send X-Peage-Wallet to buy ingest past the free cap\",\"docs\":\"https://grepapi.intrane.fr\"}," +
