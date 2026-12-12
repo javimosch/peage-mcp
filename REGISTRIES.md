@@ -7,9 +7,12 @@ everything else is prepped in this repo.
 
 ## Ready now (no packaging needed)
 
-### 1. awesome-mcp-servers  — the canonical community list  ✅ PR OPEN
+### 1. awesome-mcp-servers  — the canonical community list  ⚠️ PR CLOSED (inactivity) — needs resubmit
 Repo: https://github.com/punkpeye/awesome-mcp-servers (Finance & Fintech section).
 **PR: https://github.com/punkpeye/awesome-mcp-servers/pull/10381** (placed after `forum-labs/payfetch`).
+⚠️ **Closed 2026-09-15 by triage bot for inactivity** — unresolved req: *Glama server not
+claimed* (the glama.ai listing must be claimed by the repo owner before merge). Action:
+claim https://glama.ai/mcp/servers listing (GitHub OAuth), then resubmit the same entry.
 Entry used:
 
 ```markdown
